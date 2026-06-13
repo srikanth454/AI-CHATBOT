@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / cached files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment / secrets
+.env
+*.env
+
+# Logs
+*.log
+
+# Gradio
+.gradio/
+
+# Test / coverage / scan reports
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+test-results/
+*-report.html
+*-report.json
+*-report.xml
+trivy-*.json
+dependency-check-report.*
+.scannerwork/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

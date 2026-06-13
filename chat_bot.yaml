@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-chatbot
+  labels:
+    app: devops-chatbot
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-chatbot
+  template:
+    metadata:
+      labels:
+        app: devops-chatbot
+    spec:
+      containers:
+        - name: devops-chatbot
+          image: shivamma45/devops-chat:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: OLLAMA_HOST
+              value: "http://host.docker.internal:11434"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-chatbot
+  labels:
+    app: devops-chatbot
+spec:
+  type: LoadBalancer
+  selector:
+    app: devops-chatbot
+  ports:
+    - name: http
+      port: 80          # external port
+      targetPort: 5000  # container port
+      protocol: TCP
